@@ -53,6 +53,11 @@ test('Vercel handler serves the dashboard and API after route rewrites', async (
   assert.match(await page.text(), /Centro de estado/);
   assert.equal(handlerFinishedBeforeResponse, false);
 
+  const favicon = await invoke('/favicon.ico');
+  assert.equal(favicon.status, 200);
+  assert.match(favicon.headers.get('content-type'), /image\/svg\+xml/);
+  assert.match(await favicon.text(), /<svg/);
+
   const unauthorized = await invoke('/api/dashboard');
   assert.equal(unauthorized.status, 401);
 

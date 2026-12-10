@@ -9,6 +9,7 @@ const STALE_AFTER_MS = 5 * 60 * 1000;
 const SYSTEM_PROJECT_ID = 'enigma-ecosystem';
 const PUBLIC_FILES = {
   '/': ['index.html', 'text/html; charset=utf-8'],
+  '/favicon.ico': ['favicon.svg', 'image/svg+xml'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
   '/styles.css': ['styles.css', 'text/css; charset=utf-8'],
 };
