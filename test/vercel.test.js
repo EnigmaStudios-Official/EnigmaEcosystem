@@ -16,7 +16,8 @@ let handlerFinishedBeforeResponse;
 
 beforeEach(async () => {
   directory = await fs.mkdtemp(path.join(os.tmpdir(), 'enigma-vercel-test-'));
-  const { createHandler } = require('../api');
+  const { createHandler, default: vercelHandler } = await import('../api/index.mjs');
+  assert.equal(typeof vercelHandler, 'function');
   const handler = createHandler({
     masterPassword: MASTER_PASSWORD,
     sessionSecret: SESSION_SECRET,
