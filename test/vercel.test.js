@@ -12,16 +12,25 @@ const REPORTER_TOKEN = 'test-reporter-token-with-more-than-thirty-two-bytes';
 let server;
 let directory;
 let baseUrl;
+let handlerFinishedBeforeResponse;
 
 beforeEach(async () => {
   directory = await fs.mkdtemp(path.join(os.tmpdir(), 'enigma-vercel-test-'));
   const { createHandler } = require('../api');
-  server = http.createServer(createHandler({
+  const handler = createHandler({
     masterPassword: MASTER_PASSWORD,
     sessionSecret: SESSION_SECRET,
     reporterToken: REPORTER_TOKEN,
     dataFile: path.join(directory, 'state.json'),
-  }));
+  });
+  handlerFinishedBeforeResponse = false;
+  server = http.createServer((request, response) => {
+    const result = handler(request, response);
+    result.then(() => {
+      if (!response.writableEnded) handlerFinishedBeforeResponse = true;
+    });
+    return result;
+  });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   baseUrl = `http://127.0.0.1:${server.address().port}`;
 });
@@ -41,6 +50,7 @@ test('Vercel handler serves the dashboard and API after route rewrites', async (
   const page = await invoke('/');
   assert.equal(page.status, 200);
   assert.match(await page.text(), /Centro de estado/);
+  assert.equal(handlerFinishedBeforeResponse, false);
 
   const unauthorized = await invoke('/api/dashboard');
   assert.equal(unauthorized.status, 401);

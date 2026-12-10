@@ -19,7 +19,7 @@ function createHandler(options = {}) {
     try {
       appPromise ||= createApp(appOptions);
       const app = await appPromise;
-      app.emit('request', request, response);
+      await app.listeners('request')[0](request, response);
     } catch (error) {
       console.error('No se pudo iniciar la función de EnigmaEcosystem:', error);
       if (!response.headersSent) {
