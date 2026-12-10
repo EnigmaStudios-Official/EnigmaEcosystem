@@ -1,5 +1,5 @@
 const path = require('node:path');
-const { createApp } = require('./server');
+const { createApp } = require('./ecosystem-server.cjs');
 
 function createHandler(options = {}) {
   const appOptions = { ...options };

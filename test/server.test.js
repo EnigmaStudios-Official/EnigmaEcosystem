@@ -3,7 +3,7 @@ const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
 const { afterEach, beforeEach, test } = require('node:test');
-const { createApp } = require('../server');
+const { createApp } = require('../ecosystem-server.cjs');
 
 const MASTER_PASSWORD = 'correct-horse-battery-staple';
 const SESSION_SECRET = 'test-session-secret-with-more-than-thirty-two-bytes';
