@@ -1,6 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
+    "server.js": {
+      "includeFiles": "public/**"
+    },
     "api/index.mjs": {
       "includeFiles": "public/**"
     }

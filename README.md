@@ -9,7 +9,7 @@ Panel privado para supervisar el estado de EnigmaEcosystem, los proyectos conect
 3. Rellena `MASTER_PASSWORD`, `SESSION_SECRET` y `REPORTER_TOKEN` en `.env`. No compartas ni subas ese archivo al repositorio.
 4. Ejecuta `npm start` y abre `http://127.0.0.1:3000`.
 
-El servidor escucha en `127.0.0.1` por defecto. El despliegue en Vercel utiliza `api/index.mjs` y `vercel.json` para encaminar la web y la API a una función Node.js. Configura `MASTER_PASSWORD`, `SESSION_SECRET` y `REPORTER_TOKEN` en los ajustes del proyecto de Vercel y vuelve a desplegar después de añadirlas o cambiar el código.
+El servidor escucha en `127.0.0.1` por defecto. El despliegue en Vercel utiliza `server.js` como entrada raíz y delega las peticiones en `vercel-handler.cjs`; `vercel.json` incluye los archivos estáticos y encamina las rutas. Configura `MASTER_PASSWORD`, `SESSION_SECRET` y `REPORTER_TOKEN` en los ajustes del proyecto de Vercel y vuelve a desplegar después de añadirlas o cambiar el código.
 
 En Vercel, el archivo de estado se guarda en `/tmp` para que los reportes no fallen por el sistema de archivos de solo lectura. Ese directorio es temporal, exclusivo de cada instancia y no conserva los datos entre reinicios; para persistir y compartir reportes entre instancias hace falta conectar una base de datos o almacenamiento externo.
 
