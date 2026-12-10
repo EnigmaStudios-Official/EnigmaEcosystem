@@ -2,6 +2,10 @@
 
 Panel privado para supervisar el estado de EnigmaEcosystem, los proyectos conectados y sus incidencias. Requiere Node.js 20.6 o posterior y no necesita paquetes de terceros.
 
+## Identidad visual común
+
+Todos los proyectos de EnigmaStudios deben usar negro como base y una gama de rojos para acentos, controles, estados e incidencias. Evita morados, azules, verdes y amarillos en la identidad de marca; usa grises y blancos solo para texto y contraste. Paleta de referencia: negro `#090909`, superficie `#151112`, rojo principal `#ff3347`, rojo brillante `#ff5968` y rojo suave `#ff9aa4`.
+
 ## Puesta en marcha
 
 1. Copia `.env.example` a `.env`.
