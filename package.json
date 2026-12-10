@@ -1,0 +1,13 @@
+{
+  "name": "enigma-ecosystem",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Panel privado de salud e incidencias para EnigmaStudios",
+  "engines": {
+    "node": ">=20.6.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  }
+}

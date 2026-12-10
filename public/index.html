@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10131c">
+    <title>EnigmaEcosystem — Centro de estado</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="EnigmaEcosystem, inicio">
+          <span class="brand-mark" aria-hidden="true">E</span>
+          <span><strong>ENIGMA</strong><small>ECOSYSTEM</small></span>
+        </a>
+        <span class="topbar-caption">CENTRO DE ESTADO</span>
+        <button id="logout-button" class="button button-quiet hidden" type="button">Cerrar sesión</button>
+      </header>
+
+      <section id="login-view" class="login-layout">
+        <div class="intro-copy">
+          <p class="eyebrow">CONTROL CENTRAL · ENIGMA STUDIOS</p>
+          <h1>Todo el ecosistema,<br><span>de un vistazo.</span></h1>
+          <p class="intro-description">Consulta el estado de EnigmaEcosystem, supervisa los proyectos conectados y revisa sus incidencias desde un único lugar privado.</p>
+          <div class="private-note"><span class="lock-icon" aria-hidden="true">◆</span><span>Panel privado protegido con contraseña maestra</span></div>
+        </div>
+        <form id="login-form" class="login-card">
+          <div class="card-icon" aria-hidden="true">↗</div>
+          <p class="eyebrow">ACCESO RESTRINGIDO</p>
+          <h2>Bienvenido</h2>
+          <p class="muted">Introduce tu contraseña maestra para continuar.</p>
+          <label for="password">Contraseña maestra</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+          <p id="login-error" class="form-error" role="alert" aria-live="polite"></p>
+          <button class="button button-primary button-full" type="submit">Entrar al panel <span aria-hidden="true">→</span></button>
+          <p class="card-footnote">Solo para administración autorizada</p>
+        </form>
+      </section>
+
+      <section id="dashboard-view" class="dashboard hidden" aria-live="polite">
+        <div class="dashboard-heading">
+          <div>
+            <p class="eyebrow">VISTA GENERAL</p>
+            <h1>Estado del ecosistema</h1>
+            <p id="updated-at" class="muted">Cargando el estado actual…</p>
+          </div>
+          <button id="refresh-button" class="button button-secondary" type="button"><span aria-hidden="true">↻</span> Actualizar</button>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card system-card">
+            <div class="summary-topline"><span class="summary-icon">⌂</span><span class="eyebrow">SISTEMA CENTRAL</span></div>
+            <h2 id="system-status">Comprobando…</h2>
+            <p id="system-detail" class="muted">Verificando la aplicación</p>
+            <div class="card-divider"></div>
+            <p class="detail-line"><span>Autodiagnóstico</span><strong id="self-report">Sin reportes todavía</strong></p>
+          </article>
+          <article class="summary-card">
+            <div class="summary-topline"><span class="summary-icon">▦</span><span class="eyebrow">PROYECTOS CONECTADOS</span></div>
+            <p id="project-count" class="metric">0</p>
+            <p class="muted">proyectos reportando</p>
+            <div class="card-divider"></div>
+            <p id="project-health" class="detail-line"><span>Estado general</span><strong>Sin datos</strong></p>
+          </article>
+          <article class="summary-card">
+            <div class="summary-topline"><span class="summary-icon">!</span><span class="eyebrow">INCIDENCIAS ABIERTAS</span></div>
+            <p id="incident-count" class="metric">0</p>
+            <p class="muted">en el sistema y los proyectos</p>
+            <div class="card-divider"></div>
+            <p class="detail-line"><span>Última actualización</span><strong id="last-incident">Sin incidencias</strong></p>
+          </article>
+        </div>
+
+        <section class="content-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">SUPERVISIÓN</p><h2>Proyectos</h2></div>
+            <span id="project-summary" class="section-meta">Esperando reportes</span>
+          </div>
+          <div id="projects-list" class="projects-list"></div>
+        </section>
+
+        <section class="content-panel incidents-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">SEGUIMIENTO</p><h2>Incidencias</h2></div>
+            <span id="incident-summary" class="section-meta">Abiertas y resueltas</span>
+          </div>
+          <div id="incidents-list" class="incidents-list"></div>
+        </section>
+        <p id="dashboard-error" class="dashboard-error" role="alert" aria-live="polite"></p>
+        <footer class="dashboard-footer"><span>ENIGMA ECOSYSTEM</span><span>Los proyectos se conectan mediante la API de reportes.</span></footer>
+      </section>
+    </main>
+  </body>
+</html>
